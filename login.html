@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="התחברות והרשמה ל-Energy Room - הצטרפו למשפחה שלנו">
+    <title>התחברות - Energy Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">Energy <span>Room</span></a>
+            <nav class="menu">
+                <a href="index.html">חזור לדף הבית</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="auth-page">
+        <!-- Login Form Section -->
+        <section class="auth-container" id="loginContainer">
+            <h2>התחברות</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">אימייל</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">סיסמה</label>
+                    <input type="password" id="password" name="password" placeholder="הכנס סיסמה" required>
+                </div>
+                <button type="submit" class="submit-btn">התחבר</button>
+            </form>
+            <div class="auth-switch">
+                <p>עדיין לא רשום? <a href="#" onclick="showRegister(); return false;">הרשם כעת</a></p>
+            </div>
+        </section>
+        
+        <!-- Register Form Section -->
+        <section class="auth-container" id="registerContainer" style="display: none;">
+            <h2>הרשמה</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="name">שם מלא</label>
+                    <input type="text" id="name" name="name" placeholder="הכנס שם מלא" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">אימייל</label>
+                    <input type="email" id="regEmail" name="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">טלפון</label>
+                    <input type="tel" id="phone" name="phone" placeholder="050-000-0000" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">סיסמה</label>
+                    <input type="password" id="regPassword" name="password" placeholder="לפחות 6 תווים" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">אישור סיסמה</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="הכנס סיסמה שוב" required>
+                </div>
+                <button type="submit" class="submit-btn">הרשם</button>
+            </form>
+            <div class="auth-switch">
+                <p>כבר רשום? <a href="#" onclick="showLogin(); return false;">התחבר כאן</a></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="col">
+                <h3>EnergyRoom</h3>
+                <p>שדרות רוטשילד 45, תל אביב</p>
+                <p>טלפון: 03-555-1234</p>
+            </div>
+        </div>
+        <div class="copy">כל הזכויות שמורות &copy; 2026 EnergyRoom Studio</div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function showRegister() {
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('registerContainer').style.display = 'block';
+        }
+        
+        function showLogin() {
+            document.getElementById('registerContainer').style.display = 'none';
+            document.getElementById('loginContainer').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

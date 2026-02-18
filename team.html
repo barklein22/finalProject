@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="הכירו את הצוות המקצועי של Energy Room">
+    <title>הצוות שלנו - Energy Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            direction: rtl;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #5d4e37;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #8b7355;
+        }
+
+        .menu {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            padding: 10px 18px;
+            text-decoration: none;
+            color: #5d4e37;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #8b7355;
+            color: #fff;
+        }
+
+        .menu .special-link {
+            background: #5d4e37;
+            color: #fff;
+        }
+
+        /* Page Content */
+        .team-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #5d4e37;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 50px;
+        }
+
+        /* Team Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Instructor Card */
+        .instructor-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .instructor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        /* Avatar Circle */
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #c4a574;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar .letter {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .instructor-card h3 {
+            font-size: 1.4rem;
+            color: #5d4e37;
+            margin-bottom: 5px;
+        }
+
+        .instructor-card .role {
+            color: #8b7355;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .instructor-card .bio {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .footer {
+            background: #5d4e37;
+            color: #fff;
+            padding: 40px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .footer h3, .footer h4 {
+            color: #c4a574;
+            margin-bottom: 15px;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 5px;
+        }
+
+        .footer .links {
+            list-style: none;
+        }
+
+        .footer .links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .footer .links a:hover {
+            color: #c4a574;
+        }
+
+        .copy {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .menu {
+                justify-content: center;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .avatar {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .avatar .letter {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">Energy <span>Room</span></a>
+            <nav class="menu">
+                <a class="special-link" href="login.html">התחבר</a>
+                <a href="contact.html">צור קשר</a>
+                <a href="team.html" class="active">הצוות שלנו</a>
+                <a href="schedule.html">מערכת שעות</a>
+                <a href="index.html">דף הבית</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="team-page">
+        <h1 class="page-title">הצוות המקצועי שלנו</h1>
+        <p class="page-subtitle">הכירו את המדריכים והמאמנים המנוסים שלנו</p>
+
+        <!-- Team Grid -->
+        <section class="team-grid" id="teamGrid">
+            <!-- יטען מה-JavaScript -->
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="col">
+                <h3>EnergyRoom</h3>
+                <p>שדרות רוטשילד 45, תל אביב</p>
+                <p>טלפון: 03-555-1234</p>
+            </div>
+            <div class="col">
+                <h4>ניווט מהיר</h4>
+                <ul class="links">
+                    <li><a href="index.html">דף הבית</a></li>
+                    <li><a href="schedule.html">מערכת שעות</a></li>
+                    <li><a href="team.html">הצוות שלנו</a></li>
+                    <li><a href="contact.html">צור קשר</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h4>שעות פעילות</h4>
+                <p>ראשון - חמישי: 06:00 - 22:00</p>
+                <p>שישי: 06:00 - 16:00</p>
+                <p>שבת: סגור</p>
+            </div>
+        </div>
+        <div class="copy">כל הזכויות שמורות &copy; 2026 EnergyRoom Studio</div>
+    </footer>
+
+    <script>
+        // נתוני המדריכים
+        const instructorsData = [
+            { 
+                name: 'מיכל כהן', 
+                specialty: 'מדריכת פילאטיס מוסמכת', 
+                bio: 'מיכל היא מדריכת פילאטיס בעלת ניסיון של 8 שנים. היא מתמחה בשיקום פציעות ובבניית כוח ליבה. בשיעורים שלה תמצאו שילוב מושלם של אתגר ותמיכה.',
+                image: 'images/pilates.jpg'
+            },
+            { 
+                name: 'דנה לוי', 
+                specialty: 'מדריכת יוגה מוסמכת', 
+                bio: 'דנה מלמדת יוגה כבר 10 שנים והתמחתה בהודו. היא משלבת בשיעוריה פילוסופיה יוגית עם תרגול גופני, ומאמינה שיוגה היא דרך חיים.',
+                image: 'images/yoga.jpg'
+            },
+            { 
+                name: 'רועי אבני', 
+                specialty: 'מדריך זומבה', 
+                bio: 'רועי מביא אנרגיה מטורפת לכל שיעור! עם רקע בריקוד והופעות, הוא הופך כל אימון לחוויה מהנה ומאתגרת שגורמת לכם לחזור שוב ושוב.',
+                image: 'images/zumba.jpg'
+            },
+            { 
+                name: 'עומר דוד', 
+                specialty: 'מאמן כוח ופיתוח גוף', 
+                bio: 'עומר הוא מאמן כושר מוסמך עם התמחות באימון פונקציונלי. הוא מתאים את האימונים לכל מתאמן באופן אישי ומלווה אתכם להשגת המטרות.',
+                image: 'images/strength.jpg'
+            },
+            { 
+                name: 'שירה אלון', 
+                specialty: 'מדריכת פילאטיס מכשירים', 
+                bio: 'שירה מתמחה בפילאטיס מכשירים ומזרן ברמה מתקדמת. היא בעלת הסמכה בינלאומית ומביאה לשיעורים שלה את הטכניקות החדשניות ביותר.',
+                image: 'images/pilates2.jpg'
+            },
+            { 
+                name: 'לירון בן דוד', 
+                specialty: 'מאמנת כושר אישית', 
+                bio: 'לירון היא מאמנת כושר אישית עם תשוקה לעזור לאנשים להגיע למיטבם. היא מתמחה בתוכניות אימון מותאמות אישית ובתזונה נכונה.',
+                image: 'images/fitness.jpg'
+            }
+        ];
+
+        // פונקציה לקבלת האות הראשונה
+        function getFirstLetter(name) {
+            return name.charAt(0);
+        }
+
+        // תצוגת המדריכים
+        function renderInstructors() {
+            const grid = document.getElementById('teamGrid');
+            grid.innerHTML = '';
+
+            instructorsData.forEach(instructor => {
+                const card = document.createElement('article');
+                card.className = 'instructor-card';
+                
+                // בדיקה אם יש תמונה או להציג אות
+                const avatarContent = `
+                    <div class="avatar">
+                        <img src="${instructor.image}" 
+                             alt="${instructor.name}"
+                             onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\\'letter\\'>${getFirstLetter(instructor.name)}</span>';">
+                    </div>
+                `;
+                
+                card.innerHTML = `
+                    ${avatarContent}
+                    <h3>${instructor.name}</h3>
+                    <p class="role">${instructor.specialty}</p>
+                    <p class="bio">${instructor.bio}</p>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // טעינה ראשונית
+        renderInstructors();
+    </script>
+</body>
+</html>

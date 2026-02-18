@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="מערכת השעות של Energy Room - בחרו את השיעור המתאים לכם והירשמו עכשיו">
+    <title>מערכת שעות - Energy Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            direction: rtl;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #5d4e37;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #8b7355;
+        }
+
+        .menu {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            padding: 10px 18px;
+            text-decoration: none;
+            color: #5d4e37;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #8b7355;
+            color: #fff;
+        }
+
+        .menu .special-link {
+            background: #5d4e37;
+            color: #fff;
+        }
+
+        /* Page Content */
+        .schedule-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #5d4e37;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 40px;
+        }
+
+        /* Filters */
+        .filters {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .filters h3 {
+            margin-bottom: 15px;
+            color: #5d4e37;
+            font-size: 1.1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: 2px solid #e0e0e0;
+            background: #fff;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Heebo', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            border-color: #8b7355;
+            color: #8b7355;
+        }
+
+        .filter-btn.active {
+            background: #5d4e37;
+            color: #fff;
+            border-color: #5d4e37;
+        }
+
+        /* Classes Grid */
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        @media (max-width: 992px) {
+            .classes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .classes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Class Card */
+        .class-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .class-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .class-time {
+            background: #c4a574;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 15px;
+            align-self: flex-start;
+        }
+
+        .class-card h3 {
+            font-size: 1.3rem;
+            color: #5d4e37;
+            margin-bottom: 15px;
+        }
+
+        .class-info {
+            color: #666;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .class-info strong {
+            color: #5d4e37;
+        }
+
+        .class-spots {
+            background: #f8f4ef;
+            color: #8b7355;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .class-spots.low {
+            background: #fff0f0;
+            color: #d9534f;
+        }
+
+        .register-btn {
+            background: #c4a574;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-family: 'Heebo', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+
+        .register-btn:hover:not(:disabled) {
+            background: #5d4e37;
+        }
+
+        .register-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+
+        /* Footer */
+        .footer {
+            background: #5d4e37;
+            color: #fff;
+            padding: 40px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .footer h3, .footer h4 {
+            color: #c4a574;
+            margin-bottom: 15px;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 5px;
+        }
+
+        .footer .links {
+            list-style: none;
+        }
+
+        .footer .links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .footer .links a:hover {
+            color: #c4a574;
+        }
+
+        .copy {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .menu {
+                justify-content: center;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">Energy <span>Room</span></a>
+            <nav class="menu">
+                <a class="special-link" href="login.html">התחבר</a>
+                <a href="contact.html">צור קשר</a>
+                <a href="team.html">הצוות שלנו</a>
+                <a href="schedule.html" class="active">מערכת שעות</a>
+                <a href="index.html">דף הבית</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="schedule-page">
+        <h1 class="page-title">מערכת השעות שלנו</h1>
+        <p class="page-subtitle">בחרו את השיעור המתאים לכם והירשמו בקלות</p>
+
+        <!-- Filters -->
+        <section class="filters">
+            <h3>סינון לפי זמן</h3>
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="הכל">הכל</button>
+                <button class="filter-btn" data-filter="בוקר">בוקר</button>
+                <button class="filter-btn" data-filter="צהריים">צהריים</button>
+                <button class="filter-btn" data-filter="ערב">ערב</button>
+            </div>
+        </section>
+
+        <!-- Classes Grid -->
+        <section class="classes-grid" id="classesGrid">
+            <!-- יטען מה-JavaScript -->
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="col">
+                <h3>EnergyRoom</h3>
+                <p>שדרות רוטשילד 45, תל אביב</p>
+                <p>טלפון: 03-555-1234</p>
+            </div>
+            <div class="col">
+                <h4>ניווט מהיר</h4>
+                <ul class="links">
+                    <li><a href="index.html">דף הבית</a></li>
+                    <li><a href="schedule.html">מערכת שעות</a></li>
+                    <li><a href="team.html">הצוות שלנו</a></li>
+                    <li><a href="contact.html">צור קשר</a></li>
+                </ul>
+            </div>
+            <div class="col">
+                <h4>שעות פעילות</h4>
+                <p>ראשון - חמישי: 06:00 - 22:00</p>
+                <p>שישי: 06:00 - 16:00</p>
+                <p>שבת: סגור</p>
+            </div>
+        </div>
+        <div class="copy">כל הזכויות שמורות &copy; 2026 EnergyRoom Studio</div>
+    </footer>
+
+    <script>
+        // נתוני השיעורים
+        const classesData = [
+            { id: 1, name: 'פילאטיס למתחילים', instructor: 'מיכל כהן', time: '08:00', period: 'בוקר', duration: 60, level: 'מתחילים', registered: 8, capacity: 15, day: 'א' },
+            { id: 2, name: 'יוגה אינטנסיבית', instructor: 'דנה לוי', time: '09:30', period: 'בוקר', duration: 75, level: 'מתקדמים', registered: 12, capacity: 15, day: 'א' },
+            { id: 3, name: 'זומבה', instructor: 'רועי אבני', time: '18:00', period: 'ערב', duration: 60, level: 'כולם', registered: 14, capacity: 20, day: 'א' },
+            { id: 4, name: 'אימון כוח פונקציונלי', instructor: 'עומר דוד', time: '19:30', period: 'ערב', duration: 60, level: 'בינוני', registered: 10, capacity: 12, day: 'א' },
+            { id: 5, name: 'פילאטיס מתקדם', instructor: 'שירה אלון', time: '07:00', period: 'בוקר', duration: 60, level: 'מתקדמים', registered: 6, capacity: 10, day: 'ב' },
+            { id: 6, name: 'יוגה למתחילים', instructor: 'דנה לוי', time: '10:00', period: 'בוקר', duration: 60, level: 'מתחילים', registered: 9, capacity: 15, day: 'ג' },
+            { id: 7, name: 'אימון כוח צהריים', instructor: 'עומר דוד', time: '13:00', period: 'צהריים', duration: 45, level: 'כולם', registered: 5, capacity: 12, day: 'ג' }
+        ];
+
+        // תצוגת השיעורים
+        function renderClasses(filter) {
+            const grid = document.getElementById('classesGrid');
+            grid.innerHTML = '';
+
+            const filtered = (filter === 'הכל') 
+                ? classesData 
+                : classesData.filter(c => c.period === filter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><h3>לא נמצאו שיעורים</h3><p>נסו לבחור סינון אחר</p></div>';
+                return;
+            }
+
+            filtered.forEach(c => {
+                const spotsLeft = c.capacity - c.registered;
+                const isFull = spotsLeft <= 0;
+                const isLow = spotsLeft <= 3 && !isFull;
+
+                const card = document.createElement('article');
+                card.className = 'class-card';
+                card.innerHTML = `
+                    <div class="class-time">${c.time}</div>
+                    <h3>${c.name}</h3>
+                    <p class="class-info"><strong>מדריך:</strong> ${c.instructor}</p>
+                    <p class="class-info"><strong>משך:</strong> ${c.duration} דקות</p>
+                    <p class="class-info"><strong>רמה:</strong> ${c.level}</p>
+                    <p class="class-info"><strong>יום:</strong> ${c.day}</p>
+                    <div class="class-spots ${isLow ? 'low' : ''}">
+                        ${isFull ? 'השיעור מלא' : `נותרו ${spotsLeft} מקומות פנויים`}
+                    </div>
+                    <button class="register-btn" ${isFull ? 'disabled' : ''} onclick="registerToClass(${c.id})">
+                        ${isFull ? 'מלא' : 'הרשמה לשיעור'}
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // הרשמה לשיעור
+        function registerToClass(classId) {
+            const user = localStorage.getItem('currentUser');
+            if (!user) {
+                alert('יש להתחבר קודם כדי להירשם לשיעור');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const classInfo = classesData.find(c => c.id === classId);
+            alert(`נרשמת בהצלחה לשיעור "${classInfo.name}"!`);
+        }
+
+        // סינון - מתוקן!
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // הסרת active מכל הכפתורים
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                // הוספת active לכפתור שנלחץ
+                this.classList.add('active');
+                // רינדור
+                renderClasses(this.dataset.filter);
+            });
+        });
+
+        // טעינה ראשונית
+        renderClasses('הכל');
+    </script>
+</body>
+</html>
